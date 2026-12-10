@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Integer AI</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M16 9v14' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ───────── Sidebar ───────── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">I</div>
+        <div>
+          <div class="brand-name" id="brandName">Integer AI</div>
+          <div class="brand-sub" id="brandSub">Research assistant</div>
+        </div>
+      </div>
+
+      <button class="btn-new" id="newChatBtn">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        New chat
+      </button>
+
+      <div class="history-label">Recent</div>
+      <nav class="history" id="history"></nav>
+
+      <div class="sidebar-foot">
+        <button class="foot-btn" id="settingsBtn">
+          <svg viewBox="0 0 24 24"><path d="M3 21v-2a4 4 0 014-4h4M16 3.1a4 4 0 010 7.8M10 7a4 4 0 11-8 0 4 4 0 018 0zM19 16v6M16 19h6"/></svg>
+          <span>Company profile &amp; settings</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ───────── Main ───────── -->
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-only" id="menuBtn" aria-label="Menu">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <h1 class="conv-title" id="convTitle">New chat</h1>
+        <div class="ctx hidden" id="ctxMeter">
+          <span class="ctx-bar"><span class="ctx-fill"></span></span>
+          <span class="ctx-label"></span>
+        </div>
+        <div class="depth" role="radiogroup" aria-label="Research depth" id="depth">
+          <button data-depth="quick" title="A fast overview: fewer searches">Quick</button>
+          <button data-depth="standard" title="Balanced: good for most questions">Standard</button>
+          <button data-depth="deep" title="Thorough: more searches, takes longer">Deep</button>
+        </div>
+      </header>
+
+      <div class="banner hidden" id="keyBanner">
+        <strong>Setup needed:</strong> no API key found. Copy <code>.env.example</code> to <code>.env</code>, add your key, and restart the app.
+      </div>
+
+      <section class="scroller" id="scroller">
+        <!-- Welcome screen -->
+        <div class="welcome" id="welcome">
+          <h2 id="welcomeTitle">What should we explore?</h2>
+          <p class="welcome-sub">Share an idea, a question or a deck. Integer AI researches what's happening now and maps out your options.</p>
+
+          <div class="examples" id="examples">
+            <button class="example" data-upload="1"><span class="ex-title">Review a deck</span><span class="ex-text">Fit, market, gaps, next steps</span></button>
+            <button class="example" data-prompt="I have an idea for a new offering we could sell to our existing customers: "><span class="ex-title">Test a new idea</span><span class="ex-text">Does it fit our business and plans?</span></button>
+            <button class="example" data-prompt="What are our competitors doing lately, and how should we respond?"><span class="ex-title">Competitor moves</span><span class="ex-text">Recent launches and how to respond</span></button>
+            <button class="example" data-prompt="We want to start using AI in our customer support. What are other companies doing right now, and what are our options?"><span class="ex-title">AI in customer support</span><span class="ex-text">What others are doing, how to start</span></button>
+          </div>
+
+          <button class="profile-nudge hidden" id="profileNudge">
+            Add your company profile for tailored answers
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <div class="thread" id="thread"></div>
+      </section>
+
+      <!-- Composer -->
+      <footer class="composer-wrap">
+        <form class="composer" id="composer">
+          <div class="chips" id="fileChips"></div>
+          <div class="composer-row">
+            <button type="button" class="icon-btn attach" id="attachBtn" title="Attach slides, PDF, Word or image">
+              <svg viewBox="0 0 24 24"><path d="M21.4 11.1l-9.2 9.2a6 6 0 01-8.5-8.5l9.2-9.2a4 4 0 015.7 5.7l-9.2 9.2a2 2 0 01-2.8-2.8l8.5-8.5"/></svg>
+            </button>
+            <textarea id="input" rows="1" placeholder="Ask Integer AI…"></textarea>
+            <button type="submit" class="send" id="sendBtn" aria-label="Send">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <button type="button" class="stop hidden" id="stopBtn" aria-label="Stop">
+              <svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+            </button>
+          </div>
+          <input type="file" id="fileInput" multiple hidden />
+        </form>
+        <div class="composer-hint">Integer AI can make mistakes. Check important facts in the sources.</div>
+      </footer>
+
+      <div class="dropzone hidden" id="dropzone">
+        <div class="dropzone-inner">
+          <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          <div>Drop your slides or documents here</div>
+          <small>PowerPoint, PDF, Word, images or text</small>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ───────── Settings modal ───────── -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="settingsTitle">Company profile &amp; settings</h3>
+          <p>This is shared with the assistant on every question, so it can tailor research to your business.</p>
+        </div>
+        <button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="company">Company profile</button>
+        <button class="tab" data-tab="docs">Company documents</button>
+        <button class="tab" data-tab="prefs">Assistant</button>
+        <button class="tab" data-tab="data">Connected systems</button>
+      </div>
+
+      <form id="settingsForm" class="modal-body">
+        <div class="tab-panel" data-panel="company">
+          <div class="grid2">
+            <label>Company name<input name="company.name" placeholder="e.g. Acme Telecom" /></label>
+            <label>Industry<input name="company.industry" placeholder="e.g. Telecommunications, B2B SaaS" /></label>
+          </div>
+          <label>What the company does<textarea name="company.whatWeDo" rows="2" placeholder="One or two sentences, as you'd explain it to a new colleague"></textarea></label>
+          <label>Business areas / domains<textarea name="company.businessAreas" rows="2" placeholder="e.g. Enterprise voice, cloud contact centre, managed network services"></textarea></label>
+          <label>Products and services<textarea name="company.products" rows="2" placeholder="Main products, services or offerings"></textarea></label>
+          <div class="grid2">
+            <label>Customers<textarea name="company.customers" rows="2" placeholder="Who buys from you? e.g. mid-size enterprises in retail"></textarea></label>
+            <label>Markets and regions<textarea name="company.regions" rows="2" placeholder="e.g. India, Middle East, UK"></textarea></label>
+          </div>
+          <label>Main competitors<textarea name="company.competitors" rows="2" placeholder="Companies you compete with most often"></textarea></label>
+          <label>Current goals and priorities<textarea name="company.goals" rows="2" placeholder="e.g. grow enterprise revenue 30% this year, reduce support costs"></textarea></label>
+          <label>Future plans and roadmap<textarea name="company.futurePlans" rows="3" placeholder="Where the company is heading in the next 1–3 years: new products, markets, partnerships, investments"></textarea></label>
+          <label>Constraints<textarea name="company.constraints" rows="2" placeholder="Budget, team size, regulation, technology you must use…"></textarea></label>
+          <label>Anything else the assistant should know<textarea name="company.notes" rows="3" placeholder="Terminology, strategy notes, things to avoid…"></textarea></label>
+        </div>
+
+        <div class="tab-panel hidden" data-panel="docs">
+          <p class="panel-intro">Upload documents that explain your company: company overview, strategy or annual plan, product portfolio, roadmap. The assistant reads them before every answer, so it can judge new ideas and decks against where the company is really heading.</p>
+          <button type="button" class="doc-drop" id="docUploadBtn">
+            <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+            <span><b>Upload company documents</b><small>PowerPoint, PDF, Word or text · click or drop files here</small></span>
+          </button>
+          <input type="file" id="docInput" multiple hidden />
+          <div class="doc-list" id="docList"></div>
+          <div class="doc-usage" id="docUsage"></div>
+        </div>
+
+        <div class="tab-panel hidden" data-panel="prefs">
+          <label>Assistant name<input name="assistantName" placeholder="Integer AI" /></label>
+          <fieldset class="depth-choice">
+            <legend>Default research depth</legend>
+            <label class="radio"><input type="radio" name="researchDepth" value="quick" /><div><b>Quick</b><span>A fast overview with a few searches. Good for simple questions.</span></div></label>
+            <label class="radio"><input type="radio" name="researchDepth" value="standard" /><div><b>Standard</b><span>Balanced depth and speed. Best for most topics.</span></div></label>
+            <label class="radio"><input type="radio" name="researchDepth" value="deep" /><div><b>Deep</b><span>Many searches and careful analysis. Takes a few minutes.</span></div></label>
+          </fieldset>
+          <div class="info-row"><span>AI model</span><code id="modelName">–</code></div>
+        </div>
+
+        <div class="tab-panel hidden" data-panel="data">
+          <p class="panel-intro">Connect your company's systems (CRM, ticketing, wiki, data warehouse…) through their <b>MCP servers</b>. The assistant looks up live data in them while it answers, next to its web research.</p>
+          <div class="mcp-list" id="mcpList"></div>
+
+          <details class="mcp-add" id="mcpAdd">
+            <summary>
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              Connect a system
+            </summary>
+            <div class="mcp-add-body">
+              <div class="grid2">
+                <label>Name<input id="mcpName" placeholder="e.g. CRM" autocomplete="off" /></label>
+                <label>MCP server URL<input id="mcpUrl" placeholder="https://mcp.yourcompany.com/mcp" autocomplete="off" /></label>
+              </div>
+              <label>What's in it <span class="opt">(helps the assistant know when to use it)</span><input id="mcpDesc" placeholder="e.g. Salesforce: customer accounts, deals and pipeline" autocomplete="off" /></label>
+              <div class="grid2">
+                <label>Auth header <span class="opt">(optional)</span><input id="mcpHeaderName" placeholder="Authorization" autocomplete="off" /></label>
+                <label>Header value<input id="mcpHeaderValue" placeholder="Bearer ${CRM_TOKEN}" autocomplete="off" /></label>
+              </div>
+              <p class="hint">Tip: write <code>${NAME}</code> to read a secret from the <code>.env</code> file, so the token isn't stored in the app.</p>
+              <div class="mcp-add-foot">
+                <span class="mcp-add-error" id="mcpAddError"></span>
+                <button type="button" class="btn-primary" id="mcpConnect">Connect &amp; test</button>
+              </div>
+            </div>
+          </details>
+
+          <p class="hint">Developers can also add servers in <code>mcp-servers.json</code> (same format as Claude Desktop), including local servers that run as a command. <span id="toolsCount"></span></p>
+        </div>
+      </form>
+
+      <div class="modal-foot">
+        <span class="saved hidden" id="savedMsg">Saved ✓</span>
+        <button class="btn-ghost" data-close>Cancel</button>
+        <button class="btn-primary" id="saveSettings">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/vendor/marked/marked.umd.js"></script>
+  <script src="/vendor/dompurify/purify.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

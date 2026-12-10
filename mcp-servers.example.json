@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "CRM": {
+      "url": "https://mcp.yourcompany.com/crm/mcp",
+      "headers": { "Authorization": "Bearer ${CRM_TOKEN}" },
+      "description": "Customer accounts, deals and sales pipeline"
+    },
+    "Tickets": {
+      "url": "https://mcp.yourcompany.com/tickets/sse",
+      "headers": { "X-API-Key": "${TICKETS_API_KEY}" },
+      "description": "Customer support tickets and SLAs"
+    },
+    "Internal wiki": {
+      "command": "npx",
+      "args": ["-y", "@yourcompany/wiki-mcp-server"],
+      "env": { "WIKI_TOKEN": "${WIKI_TOKEN}" },
+      "description": "Product docs, processes and internal policies"
+    }
+  }
+}

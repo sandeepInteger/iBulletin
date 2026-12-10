@@ -1,0 +1,26 @@
+{
+  "name": "integer-ai",
+  "version": "0.1.0",
+  "description": "Chat-based research agent: upload text or slides, get current-state research, options and a recommendation tailored to your company.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "gateway": "node mcp-gateway/server.js --http 4100"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "dompurify": "^3.5.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jszip": "^3.10.2",
+    "marked": "^18.4.0",
+    "multer": "^2.5.0",
+    "unpdf": "^2.2.3"
+  }
+}

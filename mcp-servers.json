@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "Integer Gateway": {
+      "command": "node",
+      "args": ["mcp-gateway/server.js"],
+      "description": "Integer's internal systems: Cooper, Visine, ISmart, IScript, HRMS"
+    }
+  }
+}
